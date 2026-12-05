@@ -16,6 +16,7 @@ o.rmempty = false
 ---- gfwlist URL
 o = s:option(DynamicList, "gfwlist_url", translate("GFW domains(gfwlist) Update URL"))
 o:depends("geo2rule", false)
+o:value("https://cdn.jsdelivr.net/gh/Charles3579/merge-rules@release/proxy-domain.txt", translate("Charles3579/proxy-domain"))
 o:value("https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/gfw.txt", translate("Loyalsoldier/v2ray-rules-dat"))
 o:value("https://raw.githubusercontent.com/YW5vbnltb3Vz/domain-list-community/release/gfwlist.txt", translate("v2fly/domain-list-community"))
 o:value("https://raw.githubusercontent.com/Loukky/gfwlist-by-loukky/HEAD/gfwlist.txt", translate("Loukky/gfwlist-by-loukky"))
@@ -26,6 +27,7 @@ o.default = o.keylist[1]
 ----chnroute  URL
 o = s:option(DynamicList, "chnroute_url", translate("China IPs(chnroute) Update URL"))
 o:depends("geo2rule", false)
+o:value("https://cdn.jsdelivr.net/gh/Charles3579/merge-rules@release/direct-ip-v4.txt", translate("Charles3579/direct-ip-v4"))
 o:value("https://ispip.clang.cn/all_cn.txt", translate("Clang.CN"))
 o:value("https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt", translate("gaoyifan/china-operator-ip/china"))
 o:value("https://raw.githubusercontent.com/soffchen/GeoIP2-CN/release/CN-ip-cidr.txt", translate("soffchen/GeoIP2-CN"))
@@ -37,6 +39,7 @@ o.default = o.keylist[1]
 ----chnroute6 URL
 o = s:option(DynamicList, "chnroute6_url", translate("China IPv6s(chnroute6) Update URL"))
 o:depends("geo2rule", false)
+o:value("https://cdn.jsdelivr.net/gh/Charles3579/merge-rules@release/direct-ip-v6.txt", translate("Charles3579/direct-ip-v6"))
 o:value("https://ispip.clang.cn/all_cn_ipv6.txt", translate("Clang.CN.IPv6"))
 o:value("https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt", translate("gaoyifan/china-operator-ip/china6"))
 o:value("https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_IP.txt", translate("ios_rule_script/ChinaMax_IP"))
@@ -46,6 +49,7 @@ o.default = o.keylist[1]
 ----chnlist URL
 o = s:option(DynamicList, "chnlist_url", translate("China List(Chnlist) Update URL"))
 o:depends("geo2rule", false)
+o:value("https://cdn.jsdelivr.net/gh/Charles3579/merge-rules@release/direct-domain.txt", translate("Charles3579/direct-domain"))
 o:value("https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/china-list.txt", translate("Loyalsoldier/china-list"))
 o:value("https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/apple-cn.txt", translate("Loyalsoldier/apple-cn"))
 o:value("https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/google-cn.txt", translate("Loyalsoldier/google-cn"))
@@ -58,11 +62,13 @@ o.default = o.keylist[1]
 
 if has_xray or has_singbox then
 	o = s:option(Value, "geoip_url", translate("GeoIP Update URL"))
+	o:value("https://github.com/Charles3579/geodata/releases/latest/download/geoip.dat", translate("Charles3579/geoip"))
 	o:value("https://github.com/Loyalsoldier/geoip/releases/latest/download/geoip.dat", translate("Loyalsoldier/geoip"))
 	o:value("https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geoip.dat", translate("MetaCubeX/geoip"))
 	o.default = o.keylist[1]
 
 	o = s:option(Value, "geosite_url", translate("Geosite Update URL"))
+	o:value("https://github.com/Charles3579/geodata/releases/latest/download/geosite.dat", translate("Charles3579/geosite"))
 	o:value("https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat", translate("Loyalsoldier/geosite"))
 	o:value("https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.dat", translate("MetaCubeX/geosite"))
 	o.default = o.keylist[1]
